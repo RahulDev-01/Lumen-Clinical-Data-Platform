@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Lumen · Clinical research</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f6f5;
+      color: #142f31;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    header,
+    nav,
+    .row,
+    .line,
+    .item {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      height: 78px;
+      background: #fff;
+      border-bottom: 1px solid #dce4e2;
+      padding: 0 6%;
+      gap: 45px;
+    }
+    strong {
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+    svg {
+      vertical-align: middle;
+      margin-right: 9px;
+    }
+    nav {
+      gap: 26px;
+      height: 100%;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: #076c61;
+      color: white;
+      border-radius: 9px;
+      padding: 14px 22px;
+      font-weight: bold;
+    }
+    button:hover {
+      filter: brightness(1.14);
+    }
+    nav button {
+      height: 100%;
+      border-radius: 0;
+      padding: 0 3px;
+      background: white;
+      color: #637170;
+      font-size: 15px;
+      border-bottom: 3px solid transparent;
+    }
+    nav button.on {
+      color: #007364;
+      border-color: #008575;
+    }
+    header span {
+      margin-left: auto;
+      font-size: 13px;
+      color: #28685d;
+    }
+    main {
+      max-width: 1140px;
+      margin: 45px auto;
+      padding: 0 28px;
+    }
+    small {
+      font: bold 12px monospace;
+      letter-spacing: 1.6px;
+      color: #127565;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 39px;
+      letter-spacing: -1.6px;
+      margin: 10px 0 28px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+      margin: 0 0 16px;
+    }
+    .row {
+      gap: 21px;
+      align-items: stretch;
+    }
+    .box {
+      background: white;
+      border: 1px solid #dce4e2;
+      padding: 29px;
+      border-radius: 18px;
+      flex: 1;
+      min-width: 0;
+    }
+    .hero {
+      background: #103f40;
+      color: white;
+      flex: 0.73;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero small {
+      color: #9be7c9;
+    }
+    .hero b {
+      display: block;
+      font-size: 106px;
+      letter-spacing: -5px;
+      line-height: 1.15;
+      margin: 26px 0 6px;
+    }
+    .hero p {
+      color: #d1e8e2;
+      margin: 0;
+      font-size: 19px;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      right: -155px;
+      top: -120px;
+      border-radius: 100%;
+      background: repeating-radial-gradient(
+        circle,
+        transparent 0 10px,
+        #65c4a944 11px 12px
+      );
+      pointer-events: none;
+    }
+    .item {
+      gap: 17px;
+      padding: 17px 0;
+      border-top: 1px solid #e5ebe9;
+      line-height: 1.55;
+    }
+    .item:last-child {
+      padding-bottom: 0;
+    }
+    .num {
+      background: #e4f4ee;
+      color: #126254;
+      border-radius: 10px;
+      padding: 10px;
+      font: bold 15px monospace;
+    }
+    em,
+    p,
+    footer {
+      font-style: normal;
+      color: #5b7071;
+      line-height: 1.55;
+    }
+    em {
+      font-size: 14px;
+      display: block;
+    }
+    .line {
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .strip {
+      margin-top: 21px;
+      padding: 21px 26px;
+    }
+    .strip em {
+      margin-top: 5px;
+    }
+    footer {
+      margin-top: 25px;
+      font-size: 13px;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 18px;
+      border: 1px solid #bacbc8;
+      border-radius: 8px;
+      background: #fff;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 30px;
+    }
+    .test {
+      padding: 16px 0;
+      border-bottom: 1px solid #e0eae6;
+      font-size: 15px;
+    }
+    .pass {
+      color: #007161;
+      font-size: 14px;
+    }
+    .muted {
+      font-size: 14px;
+      color: #55716c;
+    }
+    section[hidden],
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      header {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 13px 5% 0;
+      }
+      header span {
+        display: none;
+      }
+      nav {
+        height: 45px;
+        gap: 15px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+      .row,
+      .strip {
+        display: block;
+      }
+      .box {
+        margin-bottom: 14px;
+      }
+      .strip button {
+        margin-top: 15px;
+      }
+      .grid {
+        display: block;
+      }
+      main {
+        margin: 26px auto;
+        padding: 0 15px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      .hero b {
+        font-size: 70px;
+      }
+      .line {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <header>
+    <strong
+      ><svg width="34" height="34" viewBox="0 0 34 34">
+        <rect width="34" height="34" fill="#087769" rx="10" />
+        <path
+          stroke="#bef5d6"
+          stroke-width="3"
+          stroke-linecap="round"
+          d="M8 17h4l3-8 4 16 3-8h4"
+          fill="none"
+        /></svg
+      >Lumen</strong
+    >
+    <nav>
+      <button class="on">Study</button><button>Query builder</button
+      ><button>Validation</button>
+    </nav>
+    <span>● &nbsp; Local workspace</span>
+  </header>
+  <main>
+    <section>
+      <small>Saved study &nbsp; / &nbsp; 01</small>
+      <h1>HbA1c after starting metformin</h1>
+      <div class="row">
+        <div class="box hero">
+          <small>Study result</small><b id="answer">…</b>
+          <p id="caption">Distinct patients</p>
+        </div>
+        <div class="box">
+          <h2>Who counts?</h2>
+          <div class="item">
+            <span class="num">01</span>
+            <div>
+              <b>Type 2 diabetes on any date</b
+              ><em>SNOMED 44054006 · Diabetes</em>
+            </div>
+          </div>
+          <div class="item">
+            <span class="num">02</span>
+            <div>
+              <b>Age 18 or older at first metformin use</b
+              ><em>Earliest prescription start across all formulations</em>
+            </div>
+          </div>
+          <div class="item">
+            <span class="num">03</span>
+            <div>
+              <b>At least one later HbA1c above 5.7%</b
+              ><em>LOINC 4548-4 · Same-day tests do not qualify</em>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="line box strip">
+        <div>
+          <b>Try a different research question</b
+          ><em>Count patients by diagnosis, drug or numeric lab result.</em>
+        </div>
+        <button onclick="show(1)">Open query builder &nbsp; →</button>
+      </div>
+    </section>
+    <section hidden>
+      <small>Aggregate API &nbsp; / &nbsp; 02</small>
+      <h1>Query builder</h1>
+      <div class="row">
+        <form class="box">
+          <label
+            >Count patients by<select id="mode">
+              <option value="diagnosis">Diagnosis · SNOMED</option>
+              <option value="drug">Generic drug</option>
+              <option value="lab">Lab result · LOINC</option>
+            </select></label
+          >
+          <label id="field">Diagnosis code</label
+          ><input id="term" aria-labelledby="field" value="44054006" required />
+          <div id="more" hidden class="line">
+            <label
+              >Comparison<select id="op">
+                <option value="gt">Above</option>
+                <option value="ge">At least</option>
+                <option value="lt">Below</option>
+                <option value="le">At most</option>
+                <option value="eq">Equal to</option>
+              </select></label
+            ><label
+              >Threshold<input
+                id="threshold"
+                type="number"
+                step="any"
+                value="5.7"
+            /></label>
+          </div>
+          <button>Run count &nbsp; →</button>
+        </form>
+        <div class="box hero">
+          <small>Query result</small><b id="result">–</b>
+          <p id="detail">Run a query to see the count.</p>
+        </div>
+      </div>
+      <div class="box strip">
+        Each query counts unique patients across all dates. Counts below 10 are
+        withheld.
+      </div>
+    </section>
+    <section hidden>
+      <small>Isolated test data &nbsp; / &nbsp; 03</small>
+      <h1>Validation</h1>
+      <div class="box">
+        <div class="line">
+          <h2 id="status">Test pipeline and query rules</h2>
+          <button id="run">Run checks ↻</button>
+        </div>
+        <p>
+          Temporary test records exercise the same importer and count functions.
+          The research store stays unchanged.
+        </p>
+        <div class="grid" id="tests"></div>
+      </div>
+    </section>
+    <footer>
+      MITRE Coherent &nbsp; / &nbsp; Synthetic data only &nbsp; · &nbsp;
+      Aggregate results &nbsp; · &nbsp; Minimum release size 10
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function show(i) {
+      document
+        .querySelectorAll("section")
+        .forEach((s, j) => (s.hidden = i !== j));
+      document
+        .querySelectorAll("nav button")
+        .forEach((b, j) => b.classList.toggle("on", i === j));
+    }
+    document
+      .querySelectorAll("nav button")
+      .forEach((b, i) => (b.onclick = () => show(i)));
+    let request = 0;
+    async function query(params, id, caption) {
+      const token = id === "result" ? ++request : 0;
+      const a = $(id),
+        c = $(caption);
+      a.textContent = "…";
+      c.textContent = "Counting patients";
+      try {
+        const r = await fetch("/api/count?" + new URLSearchParams(params));
+        const data = await r.json();
+        if (token && token !== request) return;
+        if (!r.ok) throw Error();
+        a.textContent = data.suppressed ? "—" : data.count.toLocaleString();
+        c.textContent = data.suppressed
+          ? "Withheld · Fewer than 10 patients"
+          : "Distinct patients" + (data.unit ? " · Unit " + data.unit : "");
+      } catch {
+        a.textContent = "—";
+        c.textContent = "Check the query or local server.";
+      }
+    }
+    query({ study: "metformin" }, "answer", "caption");
+    const mode = $("mode"),
+      term = $("term");
+    mode.onchange = () => {
+      const [label, value] = {
+        diagnosis: ["Diagnosis code", "44054006"],
+        drug: ["Generic ingredient", "metformin"],
+        lab: ["Lab code", "4548-4"],
+      }[mode.value];
+      $("field").textContent = label;
+      term.value = value;
+      $("more").hidden = mode.value !== "lab";
+    };
+    document.querySelector("form").oninput = () => {
+      request++;
+      $("result").textContent = "–";
+      $("detail").textContent = "Run a query to see the count.";
+    };
+    document.querySelector("form").onsubmit = (e) => {
+      e.preventDefault();
+      let q = { [mode.value]: term.value.trim() };
+      if (mode.value === "lab")
+        Object.assign(q, { op: $("op").value, value: $("threshold").value });
+      query(q, "result", "detail");
+    };
+    $("run").onclick = async () => {
+      const tests = $("tests");
+      tests.replaceChildren();
+      $("status").textContent = "Checking…";
+      try {
+        let rows = await (await fetch("/api/checks")).json();
+        for (let [a, b] of rows) {
+          let line = document.createElement("div");
+          line.className = "line test";
+          line.textContent = a;
+          let span = document.createElement("span");
+          span.className = "pass";
+          span.textContent = "✓ " + b;
+          line.append(span);
+          tests.append(line);
+        }
+        $("status").textContent = rows.length + " checks passed";
+      } catch {
+        $("status").textContent = "Validation failed";
+      }
+    };
+  </script>
+</html>

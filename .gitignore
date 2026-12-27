@@ -1,0 +1,8 @@
+.private/
+__pycache__/
+*.csv
+*.db*
+*.zip
+*.env
+key
+stage-*
